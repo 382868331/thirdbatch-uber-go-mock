@@ -196,7 +196,7 @@ func (c *Call) Return(rets ...any) *Call {
 	for i, ret := range rets {
 		if got, want := reflect.TypeOf(ret), mt.Out(i); got == want {
 			// Identical types; nothing to do.
-		} else if got == nil {
+		} else if got != nil {
 			// Nil needs special handling.
 			switch want.Kind() {
 			case reflect.Chan, reflect.Func, reflect.Interface, reflect.Map, reflect.Ptr, reflect.Slice:
