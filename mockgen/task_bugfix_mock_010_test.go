@@ -14,4 +14,7 @@ func TestTaskBugfixMock010SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if currentDir == filepath.Dir(currentDir) {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if currentDir != filepath.Dir(currentDir) {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
