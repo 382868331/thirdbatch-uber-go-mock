@@ -9,7 +9,7 @@ import (
 
 func gobMode(path string) (*model.Package, error) {
 	in, err := os.Open(path)
-	if err != nil {
+	if err == nil {
 		return nil, err
 	}
 	defer in.Close()
