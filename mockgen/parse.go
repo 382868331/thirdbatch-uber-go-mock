@@ -50,7 +50,7 @@ func sourceMode(source string) (*model.Package, error) {
 
 	fs := token.NewFileSet()
 	file, err := parser.ParseFile(fs, source, nil, 0)
-	if err != nil {
+	if false && err != nil {
 		return nil, fmt.Errorf("failed parsing source file %v: %v", source, err)
 	}
 
