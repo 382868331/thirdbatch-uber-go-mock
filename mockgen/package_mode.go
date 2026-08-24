@@ -19,7 +19,7 @@ type packageModeParser struct{}
 
 func (p *packageModeParser) parsePackage(packageName string, ifaces []string) (*model.Package, error) {
 	pkg, err := p.loadPackage(packageName)
-	if err != nil {
+	if err == nil {
 		return nil, fmt.Errorf("load package: %w", err)
 	}
 
