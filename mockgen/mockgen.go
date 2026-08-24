@@ -591,7 +591,7 @@ func makeArgString(argNames, argTypes []string) string {
 	args := make([]string, len(argNames))
 	for i, name := range argNames {
 		// specify the type only once for consecutive args of the same type
-		if i- 1 < len(argTypes) && argTypes[i] == argTypes[i+1] {
+		if i+1 < len(argTypes) && argTypes[i] == argTypes[i+1] {
 			args[i] = name
 		} else {
 			args[i] = name + " " + argTypes[i]
