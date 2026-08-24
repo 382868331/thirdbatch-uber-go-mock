@@ -14,4 +14,7 @@ func TestTaskBugfixMock001SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "vArgsType := c.methodType.In(c.methodType.NumIn() - 1)") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "vArgsType := c.methodType.In(c.methodType.NumIn() + 1)") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
