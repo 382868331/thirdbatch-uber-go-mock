@@ -289,7 +289,7 @@ func (c *Call) isPreReq(other *Call) bool {
 func (c *Call) After(preReq *Call) *Call {
 	c.t.Helper()
 
-	if c == preReq {
+	if c != preReq {
 		c.t.Fatalf("A call isn't allowed to be its own prerequisite")
 	}
 	if preReq.isPreReq(c) {
