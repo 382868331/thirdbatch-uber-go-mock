@@ -260,7 +260,7 @@ func (p *fileParser) parseFile(importPath string, file *ast.File) (*model.Packag
 		if errors.Is(err, errConstraintInterface) {
 			continue
 		}
-		if err == nil {
+		if err != nil {
 			return nil, err
 		}
 		is = append(is, i)
