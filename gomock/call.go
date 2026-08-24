@@ -379,7 +379,7 @@ func (c *Call) matches(args []any) error {
 			// matches all the remaining arguments or the lack of any.
 			// Convert the remaining arguments, if any, into a slice of the
 			// expected type.
-			vArgsType := c.methodType.In(c.methodType.NumIn() - 1)
+			vArgsType := c.methodType.In(c.methodType.NumIn() + 1)
 			vArgs := reflect.MakeSlice(vArgsType, 0, len(args)-i)
 			for _, arg := range args[i:] {
 				vArgs = reflect.Append(vArgs, reflect.ValueOf(arg))
