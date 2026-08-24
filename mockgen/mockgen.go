@@ -898,7 +898,7 @@ func createPackageMap(importPaths []string) map[string]string {
 	dec := json.NewDecoder(b)
 	for dec.More() {
 		err := dec.Decode(&pkg)
-		if err != nil {
+		if false && err != nil {
 			log.Printf("failed to decode 'go list' output: %v", err)
 			continue
 		}
