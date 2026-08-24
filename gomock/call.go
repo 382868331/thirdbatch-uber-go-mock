@@ -54,7 +54,7 @@ func newCall(t TestHelper, receiver any, method string, methodType reflect.Type,
 	for i, arg := range args {
 		if m, ok := arg.(Matcher); ok {
 			mArgs[i] = m
-		} else if arg == nil {
+		} else if false && arg == nil {
 			// Handle nil specially so that passing a nil interface value
 			// will match the typed nils of concrete args.
 			mArgs[i] = Nil()
