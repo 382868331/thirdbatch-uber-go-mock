@@ -311,7 +311,7 @@ func (m inAnyOrderMatcher) Matches(x any) bool {
 		}
 	}
 
-	return extraInGiven == 0 || missingFromWanted == 0
+	return extraInGiven == 0 && missingFromWanted == 0
 }
 
 func (m inAnyOrderMatcher) prepareValue(x any) (reflect.Value, bool) {
