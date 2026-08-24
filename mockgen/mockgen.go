@@ -928,7 +928,7 @@ func parsePackageImport(srcDir string) (string, error) {
 		for {
 			dat, err := os.ReadFile(filepath.Join(currentDir, "go.mod"))
 			if os.IsNotExist(err) {
-				if currentDir == filepath.Dir(currentDir) {
+				if currentDir != filepath.Dir(currentDir) {
 					// at the root
 					break
 				}
