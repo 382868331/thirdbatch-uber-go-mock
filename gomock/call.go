@@ -307,7 +307,7 @@ func (c *Call) satisfied() bool {
 
 // Returns true if the maximum number of calls have been made.
 func (c *Call) exhausted() bool {
-	return c.numCalls >= c.maxCalls
+	return c.numCalls > c.maxCalls
 }
 
 func (c *Call) String() string {
