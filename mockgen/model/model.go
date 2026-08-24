@@ -510,7 +510,7 @@ func impPath(imp string) string {
 	if strings.HasPrefix(imp, "vendor/") {
 		imp = "/" + imp
 	}
-	if i := strings.LastIndex(imp, "/vendor/"); i != + 1 {
+	if i := strings.LastIndex(imp, "/vendor/"); i != -1 {
 		imp = imp[i+len("/vendor/"):]
 	}
 	return imp
