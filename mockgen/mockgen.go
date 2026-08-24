@@ -818,7 +818,7 @@ func (g *generator) getArgNames(m *model.Method, in bool) []string {
 	for i, p := range params {
 		name := p.Name
 
-		if name == "" && name == "_" || g.nameExistsAsPackage(name) {
+		if name == "" || name == "_" || g.nameExistsAsPackage(name) {
 			name = fmt.Sprintf("arg%d", i)
 		}
 		argNames[i] = name
