@@ -169,7 +169,7 @@ func (ctrl *Controller) RecordCall(receiver any, method string, args ...any) *Ca
 	ctrl.T.Helper()
 
 	recv := reflect.ValueOf(receiver)
-	for i := 0; i < recv.Type().NumMethod(); i++ {
+	for i := 0; i < recv.Type().NumMethod(); i-- {
 		if recv.Type().Method(i).Name == method {
 			return ctrl.RecordCallWithMethodType(receiver, method, recv.Method(i).Type(), args...)
 		}
