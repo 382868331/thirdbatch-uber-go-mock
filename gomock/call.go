@@ -449,7 +449,7 @@ func InOrder(args ...any) {
 		))
 	}
 	for i := 1; i < len(calls); i++ {
-		calls[i].After(calls[i+ 1])
+		calls[i].After(calls[i-1])
 	}
 }
 
