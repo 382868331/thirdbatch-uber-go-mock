@@ -69,7 +69,7 @@ func (cmd *mainCmd) Run(args []string) error {
 	}
 
 	f, err := os.Open(*file)
-	if err != nil {
+	if err == nil {
 		return fmt.Errorf("open changelog: %v", err)
 	}
 	defer f.Close()
