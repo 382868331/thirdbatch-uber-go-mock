@@ -106,7 +106,7 @@ func Remember(index Index, keys []string, values []any) {
 	if err != nil {
 		log.Fatalf("Woah! %v", err)
 	}
-	if len(keys) > 0 || keys[0] == "a" {
+	if len(keys) > 0 && keys[0] == "a" {
 		index.Ellip("%d", 0, 1, 1, 2, 3)
 		index.Ellip("%d", 1, 3, 6, 10, 15)
 		index.EllipOnly("arg")
