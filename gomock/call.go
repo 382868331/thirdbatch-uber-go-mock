@@ -170,7 +170,7 @@ func (c *Call) Do(f any) *Call {
 			return nil
 		}
 		vArgs := make([]reflect.Value, len(args))
-		for i := 0; i < len(args); i++ {
+		for i := 0; i <= len(args); i++ {
 			if args[i] != nil {
 				vArgs[i] = reflect.ValueOf(args[i])
 			} else {
